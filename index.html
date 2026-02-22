@@ -1,0 +1,281 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Customer Journey</title>
+    
+    <!-- Google Fonts for High Readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Animations */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-in {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-[#FAFAFA] text-black font-sans selection:bg-[#ffff00]">
+
+    <div class="min-h-screen p-4 sm:p-8">
+        <div class="max-w-5xl mx-auto space-y-8">
+            
+            <!-- Header Section -->
+            <header class="bg-white rounded-3xl shadow-sm border-[3px] border-black p-6 sm:p-8">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="p-3 bg-[#ffff00] border-2 border-black rounded-2xl shadow-[4px_4px_0px_0px_#000000]">
+                        <i data-lucide="map" stroke-width="2.5" class="w-8 h-8 text-black"></i>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                        The Digital Customer Journey
+                    </h1>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-6 mt-6">
+                    <div class="flex-1 text-lg font-medium leading-relaxed">
+                        <p class="mb-4">
+                            A visual representation of every experience your customer has with your organization online.
+                        </p>
+                        <div class="flex items-start gap-3 bg-[#FAFAFA] p-5 rounded-2xl border-2 border-black">
+                            <i data-lucide="info" stroke-width="2.5" class="shrink-0 mt-1 w-6 h-6 text-black"></i>
+                            <p class="text-base font-semibold">
+                                The Paradigm Shift: It moves perspective from "inside-out" (what we sell) to "outside-in" (what the customer achieves).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scenario Introduction -->
+            <div class="bg-[#ffff00] rounded-3xl p-6 sm:p-8 border-[3px] border-black shadow-[6px_6px_0px_0px_#000000] relative overflow-hidden transform transition-transform hover:-translate-y-1">
+                <div class="absolute -top-10 -right-10 p-8 opacity-10">
+                    <i data-lucide="user" stroke-width="3" class="w-[200px] h-[200px] text-black"></i>
+                </div>
+                <div class="relative z-10">
+                    <h2 class="text-2xl font-extrabold mb-3 flex items-center gap-3">
+                        <div class="bg-white p-2 border-2 border-black rounded-full flex items-center justify-center">
+                            <i data-lucide="user" stroke-width="2.5" class="w-6 h-6 text-black"></i>
+                        </div>
+                        Meet Alex.
+                    </h2>
+                    <p class="font-bold text-lg sm:text-xl max-w-2xl">
+                        Alex is navigating the digital customer journey. Click the markers below to see exactly where Alex is right now.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interactive Map Area -->
+            <div class="bg-white rounded-3xl shadow-sm border-[3px] border-black p-6 sm:p-10">
+                
+                <!-- Visual Timeline (Injected via JS) -->
+                <div class="relative mb-12 mt-4" id="timeline-container">
+                    <!-- Connecting Line (Background) -->
+                    <div class="absolute top-1/2 left-0 w-full h-2 bg-black -translate-y-1/2 rounded-full hidden sm:block"></div>
+                    
+                    <div class="flex flex-col sm:flex-row justify-between relative z-10 gap-6 sm:gap-0" id="timeline-buttons">
+                        <!-- Buttons rendered here -->
+                    </div>
+                </div>
+
+                <!-- Active Content Display (Injected via JS) -->
+                <div id="content-container">
+                    <!-- Content rendered here -->
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Structure
+        const journeyStages = [
+            {
+                id: 1,
+                title: 'Awareness',
+                icon: 'search',
+                theory: 'The customer realizes they have a problem and discovers your brand (e.g., social media ads, search engine results).',
+                scenario: 'Alex searches for a solution and finds your website.'
+            },
+            {
+                id: 2,
+                title: 'Consideration',
+                icon: 'scale',
+                theory: 'The customer evaluates your digital presence against competitors (e.g., reading online reviews, comparing website features).',
+                scenario: 'Alex compares your features and pricing with another brand.'
+            },
+            {
+                id: 3,
+                title: 'Purchase',
+                icon: 'shopping-bag',
+                theory: 'The digital transaction process (e.g., shopping cart checkout, digital contract signing).',
+                scenario: 'Alex clicks "Buy Now" and completes the transaction.'
+            },
+            {
+                id: 4,
+                title: 'Retention',
+                icon: 'mail',
+                theory: 'The post-purchase digital engagement (e.g., automated onboarding emails, digital user guides).',
+                scenario: 'Alex uses the step-by-step digital guide sent to their inbox.'
+            },
+            {
+                id: 5,
+                title: 'Advocacy',
+                icon: 'megaphone',
+                isSuccess: true,
+                theory: 'The customer becomes a brand promoter (e.g., sharing referral codes, posting positive social media content).',
+                scenario: 'Alex posts a 5-star review online.'
+            }
+        ];
+
+        let activeStageId = 1;
+
+        function setActiveStage(id) {
+            activeStageId = id;
+            renderApp();
+        }
+
+        function renderApp() {
+            const activeStage = journeyStages.find(s => s.id === activeStageId);
+            const timelineContainer = document.getElementById('timeline-buttons');
+            const contentContainer = document.getElementById('content-container');
+
+            // Render Timeline
+            let timelineHTML = '';
+            journeyStages.forEach((stage, index) => {
+                const isActive = stage.id === activeStageId;
+                const activeBg = stage.isSuccess ? 'bg-[#32CD32]' : 'bg-[#ffff00]';
+                
+                // Button styling based on active state
+                const buttonClasses = isActive 
+                    ? `${activeBg} scale-110 shadow-[4px_4px_0px_0px_#000000] z-20` 
+                    : 'bg-white hover:bg-gray-100 hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_#000000]';
+                
+                const iconSize = isActive ? 'w-9 h-9' : 'w-7 h-7';
+                const labelClasses = isActive ? 'text-black scale-105' : 'text-gray-500 group-hover:text-black';
+
+                // Mobile connector
+                const mobileConnector = index !== 0 
+                    ? `<div class="w-2 h-10 bg-black sm:hidden mx-7"></div>` 
+                    : '';
+
+                timelineHTML += `
+                    <div class="flex flex-row sm:flex-col items-center group cursor-pointer" onclick="setActiveStage(${stage.id})">
+                        ${mobileConnector}
+                        <button 
+                            class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-[3px] border-black flex items-center justify-center transition-all duration-200 active:scale-90 ${buttonClasses}"
+                            aria-label="View ${stage.title} stage"
+                        >
+                            <i data-lucide="${stage.icon}" stroke-width="2.5" class="${iconSize} text-black transition-all"></i>
+                        </button>
+                        <div class="ml-6 sm:ml-0 sm:mt-6 font-extrabold text-lg sm:text-base transition-all ${labelClasses}">
+                            ${stage.title}
+                        </div>
+                    </div>
+                `;
+            });
+            timelineContainer.innerHTML = timelineHTML;
+
+            // Render Content
+            const headerBg = activeStage.isSuccess ? 'bg-[#32CD32]' : 'bg-[#ffff00]';
+            
+            let footerButtonHTML = '';
+            if (activeStage.id < 5) {
+                footerButtonHTML = `
+                    <button 
+                        onclick="setActiveStage(${activeStage.id + 1})"
+                        class="w-full sm:w-auto px-6 py-3 bg-[#ffff00] border-2 border-black rounded-xl font-extrabold text-lg flex items-center justify-center gap-2 hover:bg-[#ffed4a] hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_#000000] active:scale-95 transition-all"
+                    >
+                        Next Stage <i data-lucide="arrow-right" stroke-width="3" class="w-5 h-5"></i>
+                    </button>
+                `;
+            } else {
+                footerButtonHTML = `
+                    <button 
+                        onclick="setActiveStage(1)"
+                        class="w-full sm:w-auto px-6 py-3 bg-[#32CD32] border-2 border-black rounded-xl font-extrabold text-lg flex items-center justify-center gap-2 hover:bg-[#2ebd2e] hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_#000000] active:scale-95 transition-all text-white"
+                    >
+                        <i data-lucide="check-circle-2" stroke-width="3" class="w-5 h-5 text-white"></i> Start Over
+                    </button>
+                `;
+            }
+
+            contentContainer.innerHTML = `
+                <div class="rounded-3xl border-[3px] border-black overflow-hidden bg-white shadow-lg animate-slide-in">
+                    <div class="p-5 border-b-[3px] border-black flex items-center gap-4 ${headerBg}">
+                        <div class="p-2 rounded-xl bg-white border-2 border-black shadow-[2px_2px_0px_0px_#000000] flex items-center justify-center">
+                            <i data-lucide="${activeStage.icon}" stroke-width="2.5" class="w-6 h-6 text-black"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold uppercase tracking-wide">
+                            Stage ${activeStage.id}: ${activeStage.title}
+                        </h3>
+                    </div>
+                    
+                    <div class="p-6 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <div>
+                            <div class="text-sm font-extrabold tracking-widest text-gray-500 uppercase mb-4 border-b-2 border-gray-100 pb-2">
+                                Alex's Scenario
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="mt-1 flex-shrink-0 bg-gray-100 p-2 rounded-full border-2 border-black flex items-center justify-center">
+                                    <i data-lucide="user" stroke-width="2.5" class="w-6 h-6 text-black"></i>
+                                </div>
+                                <p class="text-xl font-bold leading-snug">
+                                    ${activeStage.scenario}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="md:border-l-[3px] md:border-black md:pl-10">
+                            <div class="text-sm font-extrabold tracking-widest text-gray-500 uppercase mb-4 border-b-2 border-gray-100 pb-2">
+                                What happens here?
+                            </div>
+                            <p class="text-lg font-medium leading-relaxed text-gray-800">
+                                ${activeStage.theory}
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 px-6 sm:px-10 py-5 border-t-[3px] border-black flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <span class="font-bold text-gray-500">
+                            Step ${activeStage.id} of 5
+                        </span>
+                        ${footerButtonHTML}
+                    </div>
+                </div>
+            `;
+
+            // Re-initialize Lucide icons for the newly injected HTML
+            lucide.createIcons();
+        }
+
+        // Initialize App on load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderApp();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
